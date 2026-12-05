@@ -803,7 +803,7 @@ body .btn{ border-radius:14px; }
       <div class="cl-body">
 <div class="cl"><div class="top"><span class="v latest">V2.4.36</span><span class="date">2026-12-05</span><span class="tag">最新</span></div>
           <ul><li>★ <b>结构化 OOL mach 消息封装</b>（承接论坛 #24）：新增 <code>machMsgSendOol</code> / <code>machMsgRecvOol</code>，桥内按 xnu LP64 布局构造 header+body+ool descriptor，返回 <code>{kr,krName,ool:[{b64,size,type}]}</code>；旧 <code>machMsgSend/Recv</code> 保留供 A/B 对照。</li>
-          <li>★ <b>边界检查修正</b>：OOL 负载上界改用整块接收缓冲 <code>maxSize</code>（<code>msgh_size</code> 不含 OOL payload，用它会把正常 OOL 全判越界）；<code>descriptorCount</code> 回原始值；ool 上限 16。</li>
+          <li>★ <b>边界检查修正（两轮勘误）</b>：OOL payload 实际由内核 <code>vm_map_copyout</code> 映射到<b>独立用户区</b>（不在 recv buffer 内），桥用 <code>vm_read</code> 从重写后的 <code>d.address</code> 读 b64 并回传 <code>addr</code> 交调用方处置；<code>descriptorCount</code> 回原始值；ool 上限 16。</li>
           <li>★ <b>primHelp 补登记</b>：memAlloc / memFree / machMsgSend / machMsgRecv / OOL 族 / iokitCallEx / vmAlloc 族 + syscall 实际用例（HELP v1.2）；README 2.4.26 → 2.4.36 重写。</li>
           <li>★ 版本 2.4.36 / build 76，未签名 IPA 需全能签侧载。</li></ul></div>
 <div class="cl"><div class="top"><span class="v" data-roll="V2.4.35">V2.4.35</span><span class="date">2026-11-14</span></div>
