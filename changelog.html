@@ -634,7 +634,7 @@ body .btn{ border-radius:14px; }
   <section class="hero">
     <div class="tagline">CHANGELOG · 诚实记录每一个版本</div>
     <h1>RyConsole 更新日志</h1>
-    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 95 个原生桥）的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.4.34</b>。</p>
+    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 95 个原生桥）的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.4.36</b>。</p>
   </section>
 
   <section class="reveal">
@@ -642,7 +642,27 @@ body .btn{ border-radius:14px; }
     <div class="timeline">
 
       <div class="cl">
-          <div class="top"><span class="v latest">V2.4.34</span><span class="date">2026-11-06</span><span class="tag">最新</span></div>
+          <div class="top"><span class="v latest">V2.4.36</span><span class="date">2026-12-05</span><span class="tag">最新</span></div>
+          <ul>
+            <li>★ <b>结构化 OOL mach 消息封装（论坛 #24 P1）</b>——新增 <code>machMsgSendOol({port, ool:[{addr,size}]})</code> / <code>machMsgRecvOol({port,maxSize,timeoutMs})</code>。桥内按 xnu LP64 布局构造 <code>mach_msg_header_t</code>(24B) + <code>mach_msg_body_t</code>(4B) + <code>mach_msg_ool_descriptor_t</code>(16B×N)，用 struct 赋值 + memcpy 到精确偏移；<code>deallocate</code>/<code>copy</code> 可选（默认 0/PHYSICAL）。返回 <code>{kr,krName,ool:[{b64,size,type}]}</code>。旧 <code>machMsgSend/Recv</code> 签名保留供 A/B 对照。</li>
+            <li>★ <b>边界检查修正（关键）</b>——OOL 负载上界原用 <code>msgh_size</code>，但查 xnu <code>ipc_kmsg.c</code> 坐实它<b>只计线性消息、不含 OOL payload</b>，会把正常 OOL 全判越界导致 <code>b64</code> 抽不到（自发自收必挂）。改用整块接收缓冲 <code>maxSize</code> 做上界；<code>descriptorCount</code> 改回原始值 + <code>parsedCount</code>；ool 上限 8→16。</li>
+            <li>★ <b>primHelp 补登记（#24 P2/P3）</b>——memAlloc / memFree / machMsgSend / machMsgRecv / OOL 族 / iokitCallEx / iokitCallPort / vmAlloc 族 + syscall 三个实际用例（5=open / 202=sysctl / 117=getsockopt），HELP v1.2；README 2.4.26 → 2.4.36 重写（原语速查表 / OOL 用例 / 构建说明）。</li>
+            <li>★ 补发 GitHub Release <code>v2435</code> + <code>v2436</code>，Release 页可直接下载 IPA。</li>
+            <li>★ 版本 2.4.36 / build 76，未签名 IPA 504,104 B，需全能签侧载；云构建 run 47468577963 success。</li>
+          </ul>
+        </div>
+      <div class="cl">
+          <div class="top"><span class="v" data-roll="V2.4.35">V2.4.35</span><span class="date">2026-11-14</span></div>
+          <ul>
+            <li>★ <b>memAlloc / memFree</b>——vmAlloc / vmDealloc 别名，持久可写缓冲；地址用 <code>0x…</code> hex 串（传 Number 会 vm_write kr=1）。</li>
+            <li>★ <b>machMsgSend / machMsgRecv 超时版</b>——关键订正：<code>mach_msg_timeout</code> 不是导出符号，是 <code>mach_msg</code> 的第 6 形参；超时用 <code>MACH_RCV_TIMEOUT</code>，返回 <code>kr=0x10000003</code> 不挂 eval。</li>
+            <li>★ <b>primHelp 自动发现</b>——改为「PRIM_DOC ∪ (globalThis 函数 − 内建基线)」，新注册原语自动列出，根治「iokitCallEx 在用却 primHelp 查不到」的误判。</li>
+            <li>★ 版本 2.4.35 / build 75，未签名 IPA 500,325 B，需全能签侧载。</li>
+          </ul>
+        </div>
+
+      <div class="cl">
+          <div class="top"><span class="v" data-roll="V2.4.34">V2.4.34</span><span class="date">2026-11-06</span></div>
           <ul>
             <li>★ <b>保活系统：引用计数修复</b>——<code>RYKeepAlive</code> 原为单例，<code>begin</code> 可重入但旧 <code>end</code> 无条件拆除 ⇒ 监听与远程同跑时互相拆掉对方的保活。改为 <code>activeRefs</code> 引用计数，递减到 0 才真正释放。</li>
             <li>★ <b>灵动岛 WS/LP 标签错显</b>——<code>RemoteLiveActivity</code> 的 <code>mode</code> 只在 <code>start()</code> 设一次，WS 降级 LP 时不回写 ⇒ 灵动岛永远停在 WS。新增 <code>setMode</code> / <code>rmtSetMode</code> 单点回写，降级即纠成 LP。</li>
