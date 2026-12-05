@@ -648,7 +648,7 @@ body .btn{ border-radius:14px; }
     </div>
     <div class="cta">
       <a class="btn primary" href="#download">下载 Windows 工具</a>
-      <a class="btn green" href="https://github.com/DanMianBenMian/RyConsole/releases/download/RyConsole-iPad-v2434/RyConsole-v2.4.34.ipa" download="RyConsole-v2.4.34.ipa">下载 iPad App（IPA）</a>
+      <a class="btn green" href="https://github.com/DanMianBenMian/RyConsole/releases/download/RyConsole-iPad-v2436/RyConsole-v2.4.36.ipa" download="RyConsole-v2.4.36.ipa">下载 iPad App（IPA）</a>
     </div>
   </section>
 
@@ -776,9 +776,9 @@ body .btn{ border-radius:14px; }
       <div class="card dl-card">
         <div class="no" data-roll="DL / 02">DL / 02</div>
         <h3 style="font-size:18px">RyConsole（iPhone / iPad 通用）</h3>
-        <p style="margin-bottom:14px">当前版本 V2.4.34 · 点下方「查看更新日志」看历代改动 →</p>
+        <p style="margin-bottom:14px">当前版本 V2.4.36 · 点下方「查看更新日志」看历代改动 →</p>
         <div class="btns">
-          <a class="btn green" href="https://github.com/DanMianBenMian/RyConsole/releases/download/RyConsole-iPad-v2434/RyConsole-v2.4.34.ipa" download="RyConsole-v2.4.34.ipa">下载 IPA</a>
+          <a class="btn green" href="https://github.com/DanMianBenMian/RyConsole/releases/download/RyConsole-iPad-v2436/RyConsole-v2.4.36.ipa" download="RyConsole-v2.4.36.ipa">下载 IPA</a>
           <a class="btn violet" id="openChangelog" href="javascript:void(0)" role="button">查看更新日志</a>
         </div>
       </div>
@@ -799,9 +799,18 @@ body .btn{ border-radius:14px; }
     <div class="modal">
       <button class="close" id="closeChangelog" aria-label="关闭">×</button>
       <h3>RyConsole 更新日志</h3>
-      <div class="sub">从 V2 到最新版 V2.4.34 的历代改动 · 当前最新 <b style="color:#eafcff">V2.4.34</b></div>
+      <div class="sub">从 V2 到最新版 V2.4.36 的历代改动 · 当前最新 <b style="color:#eafcff">V2.4.36</b></div>
       <div class="cl-body">
-        <div class="cl"><div class="top"><span class="v latest">V2.4.34</span><span class="date">2026-11-06</span><span class="tag">最新</span></div>
+<div class="cl"><div class="top"><span class="v latest">V2.4.36</span><span class="date">2026-12-05</span><span class="tag">最新</span></div>
+          <ul><li>★ <b>结构化 OOL mach 消息封装</b>（承接论坛 #24）：新增 <code>machMsgSendOol</code> / <code>machMsgRecvOol</code>，桥内按 xnu LP64 布局构造 header+body+ool descriptor，返回 <code>{kr,krName,ool:[{b64,size,type}]}</code>；旧 <code>machMsgSend/Recv</code> 保留供 A/B 对照。</li>
+          <li>★ <b>边界检查修正</b>：OOL 负载上界改用整块接收缓冲 <code>maxSize</code>（<code>msgh_size</code> 不含 OOL payload，用它会把正常 OOL 全判越界）；<code>descriptorCount</code> 回原始值；ool 上限 16。</li>
+          <li>★ <b>primHelp 补登记</b>：memAlloc / memFree / machMsgSend / machMsgRecv / OOL 族 / iokitCallEx / vmAlloc 族 + syscall 实际用例（HELP v1.2）；README 2.4.26 → 2.4.36 重写。</li>
+          <li>★ 版本 2.4.36 / build 76，未签名 IPA 需全能签侧载。</li></ul></div>
+<div class="cl"><div class="top"><span class="v" data-roll="V2.4.35">V2.4.35</span><span class="date">2026-11-14</span></div>
+          <ul><li>★ <b>memAlloc / memFree</b>（vmAlloc 别名，持久可写缓冲）+ <b>machMsgSend / machMsgRecv</b> 超时版（<code>MACH_RCV_TIMEOUT</code>，超时 kr=0x10000003 不挂 eval）。</li>
+          <li>★ <b>primHelp 自动发现</b>：新注册原语自动列出，根治「原语在用却查不到」的误判。</li>
+          <li>★ 版本 2.4.35 / build 75，未签名 IPA 需全能签侧载。</li></ul></div>
+        <div class="cl"><div class="top"><span class="v" data-roll="V2.4.34">V2.4.34</span><span class="date">2026-11-06</span></div>
           <ul><li>★ <b>保活引用计数</b>：单例 <code>RYKeepAlive</code> 旧 <code>end</code> 无条件拆除 ⇒ 监听/远程互拆保活；改 <code>activeRefs</code> 计数，归零才释放。</li>
           <li>★ <b>灵动岛 WS↔LP 回写</b>：<code>mode</code> 只在 start 设一次，降级 LP 不回写 ⇒ 永远显示 WS；新增 <code>rmtSetMode</code> 单点回写。</li>
           <li>★ <b>解除监听/连接互斥</b> + <b>WS 去掉 20s 会话超时</b>（长连接空闲即被回收→秒降 LP），握手改 12s 兜底。</li>
