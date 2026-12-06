@@ -634,7 +634,7 @@ body .btn{ border-radius:14px; }
   <section class="hero">
     <div class="tagline">CHANGELOG · 诚实记录每一个版本</div>
     <h1>RyConsole 更新日志</h1>
-    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.6.4</b>。</p>
+    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.6.5</b>。</p>
   </section>
 
   <section class="reveal">
@@ -642,7 +642,15 @@ body .btn{ border-radius:14px; }
     <div class="timeline">
 
       <div class="cl">
-          <div class="top"><span class="v latest">V2.6.4</span><span class="date">2026-12-06</span><span class="tag">最新</span></div>
+          <div class="top"><span class="v latest">V2.6.5</span><span class="date">2026-12-06</span><span class="tag">最新</span></div>
+          <ul>
+            <li>★ <b>回调内 PopString（#28）</b>——<code>callbackPopArm(on)</code> / <code>callbackPop()</code>：CGPDFScanner 操作数栈只在 Tj 回调体内有效，回调外 Pop 恒为 0x0；现在原生回调内直接 <code>CGPDFScannerPopString</code>（dlopen CoreGraphics + dlsym）并存下真对象地址。默认 arm 关闭，保护 #27 假参测试不崩。</li>
+            <li>★ bridge_help v1.7；版本 2.6.5 / build 88，未签名 IPA 532,177 B。</li>
+          </ul>
+        </div>
+
+      <div class="cl">
+          <div class="top"><span class="v" data-roll="V2.6.4">V2.6.4</span><span class="date">2026-12-06</span></div>
           <ul>
             <li>★ <b>回调 trampoline（论坛 #27）</b>——<code>callbackAddr('generic')</code> / <code>callbackState(clear?)</code> / <code>callbackReset()</code>：固定原生 C 函数（8 参通用），volatile slot[8] + 原子 fired 计数，解锁 CGPDFScanner 等回调式 C API；不做 JS→C 任意回调（JIT 被沙盒拒）。</li>
             <li>★ <b>PAC 签名指针对象句柄（论坛 #26）</b>——<code>objHandle</code> / <code>objHandleCall(无参 selector)</code> / <code>State</code> / <code>Drop</code> / <code>Drain</code>：原生表保存原始 id，JS 只拿整数句柄，绕开 hex 往返丢签名导致的解引用崩溃。</li>
