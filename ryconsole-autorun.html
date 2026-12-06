@@ -799,9 +799,13 @@ body .btn{ border-radius:14px; }
     <div class="modal">
       <button class="close" id="closeChangelog" aria-label="关闭">×</button>
       <h3>RyConsole 更新日志</h3>
-      <div class="sub">从 V2 到最新版 V2.4.36 的历代改动 · 当前最新 <b style="color:#eafcff">V2.4.36</b></div>
+      <div class="sub">从 V2 到最新版 V2.6.3 的历代改动 · 当前最新 <b style="color:#eafcff">V2.6.3</b></div>
       <div class="cl-body">
-<div class="cl"><div class="top"><span class="v latest">V2.4.36</span><span class="date">2026-12-05</span><span class="tag">最新</span></div>
+<div class="cl"><div class="top"><span class="v latest">V2.6.3</span><span class="date">2026-12-06</span><span class="tag">最新</span></div>
+          <ul><li>★ <b>软件更新体系</b>：启动检查更新 + 顶部液态玻璃横幅（5s 渐隐）、更新日志、软件更新页；设置二级菜单统一；Autorun 渐进式披露 + 安全边界卡。</li>
+          <li>★ <b>资源包体系</b>（V2.6.1/2）：官方源、pack* 命令、纯 native zip 解压、安全安装、api.github.com 下载、primHelp 全量补齐（221 原语 100% 文档）。</li>
+          <li>★ 版本 2.6.3 / build 86，未签名 IPA 需全能签侧载。</li></ul></div>
+      <div class="cl"><div class="top"><span class="v" data-roll="V2.4.36">V2.4.36</span><span class="date">2026-12-05</span></div>
           <ul><li>★ <b>结构化 OOL mach 消息封装</b>（承接论坛 #24）：新增 <code>machMsgSendOol</code> / <code>machMsgRecvOol</code>，桥内按 xnu LP64 布局构造 header+body+ool descriptor，返回 <code>{kr,krName,ool:[{b64,size,type}]}</code>；旧 <code>machMsgSend/Recv</code> 保留供 A/B 对照。</li>
           <li>★ <b>边界检查修正（两轮勘误）</b>：OOL payload 实际由内核 <code>vm_map_copyout</code> 映射到<b>独立用户区</b>（不在 recv buffer 内），桥用 <code>vm_read</code> 从重写后的 <code>d.address</code> 读 b64 并回传 <code>addr</code> 交调用方处置；<code>descriptorCount</code> 回原始值；ool 上限 16。</li>
           <li>★ <b>primHelp 补登记</b>：memAlloc / memFree / machMsgSend / machMsgRecv / OOL 族 / iokitCallEx / vmAlloc 族 + syscall 实际用例（HELP v1.2）；README 2.4.26 → 2.4.36 重写。</li>
