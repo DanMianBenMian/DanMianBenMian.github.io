@@ -634,7 +634,7 @@ body .btn{ border-radius:14px; }
   <section class="hero">
     <div class="tagline">CHANGELOG · 诚实记录每一个版本</div>
     <h1>RyConsole 更新日志</h1>
-    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.6.5</b>。</p>
+    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.6.6</b>。</p>
   </section>
 
   <section class="reveal">
@@ -642,7 +642,16 @@ body .btn{ border-radius:14px; }
     <div class="timeline">
 
       <div class="cl">
-          <div class="top"><span class="v latest">V2.6.5</span><span class="date">2026-12-06</span><span class="tag">最新</span></div>
+          <div class="top"><span class="v latest">V2.6.6</span><span class="date">2026-12-07</span><span class="tag">最新</span></div>
+          <ul>
+            <li>★ <b>callPtr 返回值保活（帖子 #29）</b>——拒绝帖子的「PAC 签名 x1/x2」错误归因（源码里 callPtr 从来没有 PAC 处理，x0-x7 同一路径）：真因是 callPtr 返回值**没进 V2.4.33 存活表**，CFString 被 JSC drain 后成野指针，传给 CFDictionarySetValue 内部 hash/retain 卡死。修法：新增 <code>objcLiveHandleRetainMaybeSigned</code>，先 <code>ptrauth_strip</code> 再复用三道门禁保活，标量自动跳过。</li>
+            <li>★ 顺手修正 primHelp callPtr 文档（参数上限原写 ≤8，源码实为 ≤16）。bridge_help v1.8。</li>
+            <li>★ 版本 2.6.6 / build 89，未签名 IPA 532,091 B。</li>
+          </ul>
+        </div>
+
+      <div class="cl">
+          <div class="top"><span class="v" data-roll="V2.6.5">V2.6.5</span><span class="date">2026-12-06</span></div>
           <ul>
             <li>★ <b>回调内 PopString（#28）</b>——<code>callbackPopArm(on)</code> / <code>callbackPop()</code>：CGPDFScanner 操作数栈只在 Tj 回调体内有效，回调外 Pop 恒为 0x0；现在原生回调内直接 <code>CGPDFScannerPopString</code>（dlopen CoreGraphics + dlsym）并存下真对象地址。默认 arm 关闭，保护 #27 假参测试不崩。</li>
             <li>★ bridge_help v1.7；版本 2.6.5 / build 88，未签名 IPA 532,177 B。</li>
