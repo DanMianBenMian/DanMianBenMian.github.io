@@ -634,7 +634,7 @@ body .btn{ border-radius:14px; }
   <section class="hero">
     <div class="tagline">CHANGELOG · 诚实记录每一个版本</div>
     <h1>RyConsole 更新日志</h1>
-    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.6.8</b>。</p>
+    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.6.9</b>。</p>
   </section>
 
   <section class="reveal">
@@ -642,7 +642,18 @@ body .btn{ border-radius:14px; }
     <div class="timeline">
 
       <div class="cl">
-          <div class="top"><span class="v latest">V2.6.8</span><span class="date">2026-12-12</span><span class="tag">最新</span></div>
+          <div class="top"><span class="v latest">V2.6.9</span><span class="date">2026-12-12</span><span class="tag">最新</span></div>
+          <ul>
+            <li>★ <b>内嵌 CoreMedia PoC</b>（CVE-2026-112706，mchinamd57764 仓库源码 patch 成 dylib，同为同签名链内嵌免 AMFI）。适用 iOS 26.5–27.0.1，已于 27.2/26.7.2 修复——「适用的 App」按此版本区间过滤。</li>
+            <li>★ 多任务切换重构：去掉悬浮球，改右侧小白条（仅有 App 后台时出现）→ 屏幕居中横向菜单（RyConsole + 已打开 App，真图标优先、无则系统占位、名称在下）；后台飘字改提示白条。后台点击 App 恢复前台而非重启。</li>
+            <li>★ 红绿灯移至右上角、液态玻璃底（黄/红原色）；iPhone 标题居中修复；打开/关闭/最小化动画。App 段新增「全部 App / 适用的 App」选项卡。</li>
+            <li>★ CLI：<code>appList({applicable:true})</code> 查内置 App；<code>coreMediaPoC({export:true})</code> 返回数据+产物 base64（PoC 产物自动落盘 Documents/wave4_*）；appOpen/appMinimize/appClose/appStatus；mm* 兼容别名。bridge_help v2.1。</li>
+            <li>★ 版本 2.6.9 / build 92，未签名 IPA 1,090,207 B。</li>
+          </ul>
+        </div>
+
+      <div class="cl">
+          <div class="top"><span class="v" data-roll="V2.6.8">V2.6.8</span><span class="date">2026-12-12</span></div>
           <ul>
             <li>★ <b>内嵌 MetricMeasurement</b>——把 abooodix0/SysMetricMeasurement patch 成 dylib（导出 CreateViewController / ProcessesJSON），随 IPA 同签名链内嵌，AMFI 不弹第三方库；走私有 MetricMeasurement.framework trace 服务，非越狱列全进程 + CPU/内存。</li>
             <li>★ 资源页新增「App」段（加号隐藏）；点击打开全屏窗口，类 Mac 红绿灯（最小化/关闭）；最小化后台运行 + 可拖拽诊断悬浮球可再开；关闭则彻底关。</li>
@@ -1021,7 +1032,7 @@ body .btn{ border-radius:14px; }
 <footer>
   <div class="inner">
     <span>© 2026 单面本面 · <a href="ryconsole-autorun.html">返回 Autorun 主页</a></span>
-    <span>当前最新：<b style="color:#eafcff">V2.6.8</b></span>
+    <span>当前最新：<b style="color:#eafcff">V2.6.9</b></span>
   </div>
 </footer>
 
