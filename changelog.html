@@ -634,7 +634,7 @@ body .btn{ border-radius:14px; }
   <section class="hero">
     <div class="tagline">CHANGELOG · 诚实记录每一个版本</div>
     <h1>RyConsole 更新日志</h1>
-    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.6.7</b>。</p>
+    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.6.8</b>。</p>
   </section>
 
   <section class="reveal">
@@ -642,7 +642,17 @@ body .btn{ border-radius:14px; }
     <div class="timeline">
 
       <div class="cl">
-          <div class="top"><span class="v latest">V2.6.7</span><span class="date">2026-12-07</span><span class="tag">最新</span></div>
+          <div class="top"><span class="v latest">V2.6.8</span><span class="date">2026-12-12</span><span class="tag">最新</span></div>
+          <ul>
+            <li>★ <b>内嵌 MetricMeasurement</b>——把 abooodix0/SysMetricMeasurement patch 成 dylib（导出 CreateViewController / ProcessesJSON），随 IPA 同签名链内嵌，AMFI 不弹第三方库；走私有 MetricMeasurement.framework trace 服务，非越狱列全进程 + CPU/内存。</li>
+            <li>★ 资源页新增「App」段（加号隐藏）；点击打开全屏窗口，类 Mac 红绿灯（最小化/关闭）；最小化后台运行 + 可拖拽诊断悬浮球可再开；关闭则彻底关。</li>
+            <li>★ CLI：<code>mmProcesses({search,sort,limit})</code> 只回数据不开 GUI；<code>mmOpen()</code> 才开 GUI；mmClose/mmMinimize/mmStatus。bridge_help v2.0。</li>
+            <li>★ 版本 2.6.8 / build 91，未签名 IPA 1,005,451 B。</li>
+          </ul>
+        </div>
+
+      <div class="cl">
+          <div class="top"><span class="v" data-roll="V2.6.7">V2.6.7</span><span class="date">2026-12-07</span></div>
           <ul>
             <li>★ <b>void 返回函数保活回归修复（帖子 #29 回帖 #50）</b>——V2.6.6 给 callPtr 返回值加保活后，void 返回 API（CFDictionarySetValue / RemoveAllValues）的 x0 未定义残留值被 strip+retain，稳定挂起。修法：调用方显式标注 <code>opts {void:true}</code> 或 <code>{keep:false}</code> 跳过返回值 retain；默认仍保活（#29 生命周期修复保留）。bridge_help v1.9。</li>
             <li>★ 版本 2.6.7 / build 90，未签名 IPA 532,153 B。</li>
