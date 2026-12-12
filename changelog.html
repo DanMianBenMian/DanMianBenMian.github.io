@@ -634,7 +634,7 @@ body .btn{ border-radius:14px; }
   <section class="hero">
     <div class="tagline">CHANGELOG · 诚实记录每一个版本</div>
     <h1>RyConsole 更新日志</h1>
-    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.6.9</b>。</p>
+    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.7.0</b>。</p>
   </section>
 
   <section class="reveal">
@@ -642,7 +642,17 @@ body .btn{ border-radius:14px; }
     <div class="timeline">
 
       <div class="cl">
-          <div class="top"><span class="v latest">V2.6.9</span><span class="date">2026-12-12</span><span class="tag">最新</span></div>
+          <div class="top"><span class="v latest">V2.7.0</span><span class="date">2026-12-12</span><span class="tag">最新</span></div>
+          <ul>
+            <li>★ 修复 <b>PoC GUI 空白</b>：hosting view 原用手动 frame（view.bounds 此时为 0，导致内容丢失），改 Auto Layout 铺满；PoC 源码保持原版（打开即自动跑，跑完显示 done），CLI 为独立附加函数，互不影响。</li>
+            <li>★ App 选项卡位置冲突修复（绑定约束、高度随段切换）；动画全改 0.6s 非线性：打开从右侧白条飞出全屏、最小化飞入白条、关闭向中心收紧渐隐。</li>
+            <li>★ 多任务菜单改纵向、贴近白条；删除最小化提示；iPhone 隐藏白条但扩大触发区（视觉不变）；有前台 App 时也显示白条；选 RyConsole=最小化所有窗口（保留后台不杀进程）。</li>
+            <li>★ 资源页所有列表去图标（避免误以为可点击）；版本 2.7.0 / build 93，未签名 IPA 1,090,711 B。</li>
+          </ul>
+        </div>
+
+      <div class="cl">
+          <div class="top"><span class="v" data-roll="V2.6.9">V2.6.9</span><span class="date">2026-12-12</span></div>
           <ul>
             <li>★ <b>内嵌 CoreMedia PoC</b>（CVE-2026-112706，mchinamd57764 仓库源码 patch 成 dylib，同为同签名链内嵌免 AMFI）。适用 iOS 26.5–27.0.1，已于 27.2/26.7.2 修复——「适用的 App」按此版本区间过滤。</li>
             <li>★ 多任务切换重构：去掉悬浮球，改右侧小白条（仅有 App 后台时出现）→ 屏幕居中横向菜单（RyConsole + 已打开 App，真图标优先、无则系统占位、名称在下）；后台飘字改提示白条。后台点击 App 恢复前台而非重启。</li>
@@ -1032,7 +1042,7 @@ body .btn{ border-radius:14px; }
 <footer>
   <div class="inner">
     <span>© 2026 单面本面 · <a href="ryconsole-autorun.html">返回 Autorun 主页</a></span>
-    <span>当前最新：<b style="color:#eafcff">V2.6.9</b></span>
+    <span>当前最新：<b style="color:#eafcff">V2.7.0</b></span>
   </div>
 </footer>
 
