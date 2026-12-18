@@ -634,7 +634,7 @@ body .btn{ border-radius:14px; }
   <section class="hero">
     <div class="tagline">CHANGELOG · 诚实记录每一个版本</div>
     <h1>RyConsole 更新日志</h1>
-    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.8.0</b>。</p>
+    <p class="lead">从 2026-07 的 v1 旧款，到 2026-09 全新的 V2 研究控制台（今天 221 个原生原语（100% 有文档））的安全研究 harness —— 这里按版本记录每一次真实改动。最新版为 <b style="color:#eafcff">V2.8.1</b>。</p>
   </section>
 
   <section class="reveal">
@@ -642,7 +642,16 @@ body .btn{ border-radius:14px; }
     <div class="timeline">
 
       <div class="cl">
-          <div class="top"><span class="v latest">V2.8.0</span><span class="date">2026-12-13</span><span class="tag">最新</span></div>
+          <div class="top"><span class="v latest">V2.8.1</span><span class="date">2026-12-13</span><span class="tag">最新</span></div>
+          <ul>
+            <li>★ <b>重建 PoC 交互 GUI</b>：新增双向文件传输命令：电脑端 `ryc_autorun.py pull <iPad路径> <Windows路径>` / `push <Windows路径> <iPad路径>`，每块 256KB。桥侧新增 fileAppendB64（二进制追加），配合 fileWriteB64 首块实现分块上传；pull 用 fileReadB64 分块读回。大文件不卡 eval。bridge_help v2.3。</li>
+            <li>★ CLI 独立附加不变：<code>coreMediaPoC()</code> 返回 <code>{ok, log(run.log), artifacts:[{name,size,ext,path,b64}]}</code>（.bin/.zip 字节）；appList/appOpen/appMinimize/appClose/appStatus；mm* 别名。</li>
+            <li>★ 保留 V2.7.0 全部 UI 修复（Auto Layout、0.6s 动画、纵向菜单、白条行为）。版本 2.7.1 / build 103，未签名 IPA 1,174,245 B。</li>
+          </ul>
+        </div>
+
+      <div class="cl">
+          <div class="top"><span class="v" data-roll="V2.8.0">V2.8.0</span><span class="date">2026-12-13</span></div>
           <ul>
             <li>★ <b>重建 PoC 交互 GUI</b>：新增 fileReadB64(path,{offset,length}) 分块读回传——单次上限 512KB、hasMore 为 true 时用 offset=end 续读，避免整文件 base64 塞进 eval 返回导致崩溃；fileInfo 回结构化元数据；fileCopy 沙盒内复制。配套已有 fileWriteB64/listDir/fileExists/fileSize/fileAppend/fileDelete。</li>
             <li>★ CLI 独立附加不变：<code>coreMediaPoC()</code> 返回 <code>{ok, log(run.log), artifacts:[{name,size,ext,path,b64}]}</code>（.bin/.zip 字节）；appList/appOpen/appMinimize/appClose/appStatus；mm* 别名。</li>
@@ -1069,7 +1078,7 @@ body .btn{ border-radius:14px; }
 <footer>
   <div class="inner">
     <span>© 2026 单面本面 · <a href="ryconsole-autorun.html">返回 Autorun 主页</a></span>
-    <span>当前最新：<b style="color:#eafcff">V2.8.0</b></span>
+    <span>当前最新：<b style="color:#eafcff">V2.8.1</b></span>
   </div>
 </footer>
 
